@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>RoshniBottle Planner</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>RoshniBottle Planner</h1>
+<p>Taking a solar bottle-cap lantern from idea to market.</p>
+<div class="demo" id="room"><div id="bottle" aria-hidden="true"></div><div><button id="power" aria-pressed="false">Start load-shedding</button><p id="glow" aria-live="polite">Lights are on. The cap is off.</p><small>Illustration of the idea, not test data.</small></div></div>
+<nav><a href="#ideas">Ideas</a><a href="#stages">Stages</a><a href="#price">Pricing</a><a href="#dist">Distribution</a><a href="#summary">Summary</a></nav>
+<button id="export">Export JSON</button> <button id="print">Print summary</button> <button id="reset">Reset sample data</button></header>
+<main>
+<section id="ideas"><h2>Idea board</h2>
+<form id="ideaForm"><input id="name" placeholder="Idea name" required><input id="desc" placeholder="What problem does it solve?"><button id="save">Add idea</button></form>
+<h3>Scorecard weights</h3><div id="weights" class="grid"></div>
+<p class="hint">Score each idea 1 to 10. For cost and risk, 10 means lowest.</p><div id="list"></div></section>
+<section id="stages"><h2>Stage tracker</h2><p class="hint">Tap the stage you are in now.</p><ol id="track"></ol></section>
+<section id="price"><h2>Pricing calculator</h2><div class="grid" id="nums"></div><label for="slide">Drag to try a price</label><input type="range" id="slide" min="0" step="10"><p id="result" aria-live="polite"></p>
+<h3>Break-even chart</h3><svg id="chart" viewBox="0 0 400 240" role="img" aria-label="Break-even chart"></svg>
+<p class="hint">Red: total cost. Green: revenue.</p>
+<h3>Pricing factors considered</h3><div id="factors" class="grid"></div></section>
+<section id="dist"><h2>Distribution</h2><select id="channel" aria-label="Distribution type"><option>Direct</option><option>Indirect</option><option>Dual</option></select><p id="channelInfo"></p></section>
+<section id="summary"><h2>One-page summary</h2><div id="sum"></div></section>
+</main><script src="app.js"></script></body></html>
